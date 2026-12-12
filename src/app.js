@@ -173,6 +173,11 @@ function scheduleModelMove() {
   const moves = modelMoves();
   const level = state.level;
   const started = performance.now();
+  if (!moves.length) {
+    state.error = 'Нет доступных ходов';
+    render();
+    return;
+  }
 
   state.thinking = true;
   state.selected = null;
@@ -184,7 +189,7 @@ function scheduleModelMove() {
       const delay = Math.max(0, 240 - (performance.now() - started));
       window.setTimeout(() => {
         if (generation !== state.generation) return;
-        const move = chooseMove(moves, result.scores, result.value, level);
+        const move = chooseMove(moves, result.scores, result.value, level) || moves[Math.floor(Math.random() * moves.length)];
         if (move) {
           const played = state.game.move({ from: move.from, to: move.to, promotion: move.promotion });
           if (played) {
