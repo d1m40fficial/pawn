@@ -381,6 +381,7 @@ button { font: inherit; }
 .btn-dark:hover { border-color: #6a6660; background: #242220; }
 .btn.ghost { border-color: transparent; background: transparent; color: var(--muted); font-weight: 400; }
 .btn.ghost:hover { background: var(--panel-2); color: var(--text); }
+.btn.full { width: 100%; margin-top: 7px; }
 .btn span { font-family: var(--piece-font); font-size: 15px; line-height: 1; }
 .moves {
   max-height: 205px;

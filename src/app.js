@@ -45,6 +45,7 @@ const thinkingEl = $('thinking');
 const state = {
   game: new Chess(),
   player: 'w',
+  whiteBottom: true,
   level: 3,
   selected: null,
   thinking: false,
@@ -249,6 +250,7 @@ function onSquare(square) {
 function newGame(color = state.player) {
   state.generation++;
   state.player = color;
+  state.whiteBottom = color === 'w';
   state.game = new Chess();
   state.error = null;
   state.selected = null;
@@ -300,7 +302,7 @@ function updateInitialEval() {
 
 function renderBoard() {
   const game = state.game;
-  const whiteBottom = state.player === 'w';
+  const whiteBottom = state.whiteBottom;
   const last = state.lastMove;
   const targets = new Map();
   if (state.selected) {
@@ -544,6 +546,11 @@ function wireUi() {
   $('playBlack').addEventListener('click', () => newGame('b'));
   $('newGame').addEventListener('click', () => newGame(state.player));
   undoBtn.addEventListener('click', undoMove);
+  $('flipBoard').addEventListener('click', () => {
+    state.whiteBottom = !state.whiteBottom;
+    state.selected = null;
+    render();
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
