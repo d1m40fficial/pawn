@@ -11,20 +11,16 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div>
-
 <div class="shell">
   <header class="topbar">
     <a class="brand" href="https://github.com/d3xvn/pawn" target="_blank" rel="noreferrer" aria-label="Pawn на GitHub">
       <span class="brand-mark" aria-hidden="true">♟</span>
       <span class="brand-copy">
         <strong>Pawn</strong>
-        <span>шахматы против 0.94M-трансформера</span>
+        <span>0.94M параметров · без поиска</span>
       </span>
     </a>
     <div class="badges">
-      <span class="badge">2 МБ</span>
-      <span class="badge">без поиска</span>
       <span class="badge live" id="engineBadge"><i></i> загрузка</span>
     </div>
   </header>
@@ -47,9 +43,8 @@
 
     <aside class="panel">
       <div class="panel-intro">
-        <p class="eyebrow">Игра против нейросети</p>
         <h1>Pawn <span>1M</span></h1>
-        <p class="lede">Один forward pass на ход. Никакого дерева поиска — только 0.94M параметров, обученных на оценках Lichess.</p>
+        <p class="lede">Один forward pass на ход. Модель работает локально в браузере, без сервера и поиска.</p>
       </div>
 
       <section class="block">
@@ -86,13 +81,7 @@
         <div class="moves" id="moves" aria-label="История ходов"><div class="moves-empty">Ходов пока нет</div></div>
       </section>
 
-      <div class="model-meta">
-        <div><span>Параметры</span><b>0.94M</b></div>
-        <div><span>Веса</span><b>2 МБ</b></div>
-        <div><span>Слои</span><b>8 × 96</b></div>
-      </div>
-
-      <p class="fineprint">Pawn не видит историю партии и всегда превращает пешку в ферзя. <a href="https://github.com/d3xvn/pawn" target="_blank" rel="noreferrer">Оригинальная модель</a> · MIT.</p>
+      <p class="fineprint">Pawn не видит историю партии и всегда превращает пешку в ферзя.</p>
     </aside>
   </main>
 
