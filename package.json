@@ -1,10 +1,14 @@
 {
-  "dependencies": {
-    "chess.js": "^1.4.0",
-    "esbuild": "^0.25.10"
-  },
+  "name": "pawn-chess-pages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Play chess against the 0.94M-parameter Pawn transformer, fully in the browser",
   "type": "module",
   "scripts": {
     "build": "node build.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "esbuild": "^0.25.10"
   }
 }
