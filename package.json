@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "esbuild": "^0.25.10"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
