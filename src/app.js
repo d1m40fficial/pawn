@@ -267,7 +267,7 @@ function newGame(color = state.player) {
 }
 
 function undoMove() {
-  if (!state.ready || state.thinking) return;
+  if (!state.ready || state.thinking || state.game.isCheckmate()) return;
   const history = state.game.history({ verbose: true });
   if (!history.some((m) => m.color === state.player)) return;
 
@@ -433,7 +433,11 @@ function renderPanel() {
   levelTag.textContent = LEVELS[state.level].tag;
   levelNote.textContent = LEVELS[state.level].note;
 
-  undoBtn.disabled = !state.ready || state.thinking || !game.history({ verbose: true }).some((m) => m.color === state.player);
+  undoBtn.disabled =
+    !state.ready ||
+    state.thinking ||
+    game.isCheckmate() ||
+    !game.history({ verbose: true }).some((m) => m.color === state.player);
   renderMoves();
 }
 
