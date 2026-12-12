@@ -83,4 +83,4 @@ Pawn не видит историю партии (только текущую п
 - Шахматные правила в браузере: [chess.js](https://github.com/jhlywa/chess.js), BSD-2-Clause.
 - Сборка: esbuild.
 
-См. `LICENSE`.
+См. `LICENSE` и `THIRD_PARTY_NOTICES.txt`.

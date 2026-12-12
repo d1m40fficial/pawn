@@ -41,6 +41,7 @@ async function main() {
 
   await copyFile(join(root, 'src/index.html'), join(site, 'index.html'));
   await copyFile(join(root, 'LICENSE'), join(site, 'LICENSE'));
+  await copyFile(join(root, 'THIRD_PARTY_NOTICES.txt'), join(site, 'THIRD_PARTY_NOTICES.txt'));
   await writeFile(join(site, '.nojekyll'), '');
 
   const rawWeights = join(root, 'weights/pawn-1m.safetensors');
