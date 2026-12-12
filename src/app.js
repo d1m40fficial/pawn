@@ -474,6 +474,7 @@ function initWorker() {
       const pct = Math.max(0, Math.min(1, msg.value));
       loadBar.style.width = `${(pct * 100).toFixed(0)}%`;
       loadPct.textContent = `${Math.round(pct * 100)}%`;
+      if (pct >= 0.999) $('loaderSub').textContent = 'Распаковываем и проверяем веса…';
       return;
     }
     if (msg.type === 'ready') {
